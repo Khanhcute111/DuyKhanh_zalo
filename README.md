@@ -241,6 +241,22 @@ npm install
 
 ---
 
+## 🎮 Lệnh giải trí bổ sung
+
+Lệnh `vui` được bổ sung trong nhánh Duy Khánh:
+
+- `/vui menu`: xem hướng dẫn.
+- `/vui tungxu`: tung đồng xu.
+- `/vui xucxac`: gieo hai xúc xắc.
+- `/vui 8ball <câu hỏi>`: trả lời ngẫu nhiên kiểu quả cầu tiên tri.
+- `/vui rate <nội dung>`: chấm điểm vui.
+- `/vui chon A | B | C`: chọn ngẫu nhiên một phương án.
+- `/vui thatthach`: tạo câu hỏi sự thật hoặc thử thách.
+
+Các trò chơi chạy nội bộ, không cần API key hoặc cài thêm package. Kết quả chỉ mang tính giải trí.
+
+---
+
 ## 📄 Giấy phép
 
 Phát hành theo giấy phép **MIT License**
