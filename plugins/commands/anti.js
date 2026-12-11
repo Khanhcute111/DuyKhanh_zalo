@@ -100,7 +100,7 @@ module.exports.handleEvent = async function ({ event, api, Threads, eventType })
       if (!spamCache[threadId]) spamCache[threadId] = {};
       if (!spamCache[threadId][userId]) spamCache[threadId][userId] = [];
 
-      if (isAdmin(api, userId, threadId)) return;
+      if (await isAdmin(api, userId, threadId)) return;
 
       spamCache[threadId][userId].push(now);
       spamCache[threadId][userId] = spamCache[threadId][userId].filter(ts => now - ts <= SPAM_TIME);
