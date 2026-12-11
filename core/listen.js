@@ -31,17 +31,11 @@ function startListening(api) {
   });
 
 
-  api.listener.on("group_event", (event) => {
-    handleEvent("group_event", event, api);
-  });
+  api.listener.on("group_event", async (event) => {\n    await handleEvent("group_event", event, api);\n  });
 
-  api.listener.on("reaction", (event) => {
-    handleEvent("reaction", event, api);
-  });
+  api.listener.on("reaction", async (event) => {\n    await handleEvent("reaction", event, api);\n  });
 
-  api.listener.on("undo", (event) => {
-    handleEvent("undo", event, api);
-  });
+  api.listener.on("undo", async (event) => {\n    await handleEvent("undo", event, api);\n  });
 
   api.listener.start();
   logger.log("Đã bắt đầu lắng nghe sự kiện", "info");
