@@ -264,6 +264,23 @@ Các trò chơi chạy nội bộ, không cần API key hoặc cài thêm packag
 
 Lưu ý: lệnh sticker tìm và gửi sticker có sẵn của Zalo, chưa phải chức năng biến ảnh bất kỳ thành sticker tùy chỉnh.
 
+## 🤝 Tương tác nhóm nâng cao
+
+- `/tuongtac status`: xem trạng thái tương tác tự động của nhóm.
+- `/tuongtac camxuc on`: bật thả cảm xúc ngẫu nhiên có giới hạn (tối đa khoảng một lần mỗi 20 giây và chỉ áp dụng ngẫu nhiên).
+- `/tuongtac camxuc off`: tắt thả cảm xúc tự động.
+- `/tuongtac traloi on`: bật trả lời vui khi thành viên tag bot.
+- `/tuongtac traloi off`: tắt trả lời khi tag bot.
+
+Hai tính năng tương tác trên mặc định tắt và chỉ Support/Admin Bot mới được đổi cấu hình. Thông báo thành viên vào/rời nhóm và thông báo cập nhật nhóm vẫn do các event module hiện có xử lý.
+
+## 🛠️ Sửa lỗi nền tảng
+
+- Chuẩn hóa UID người gửi khi kiểm tra quyền Admin/Support, tránh lỗi so sánh chuỗi và số.
+- Chờ lệnh bất đồng bộ hoàn tất để bắt lỗi đúng và không bỏ rơi tác vụ.
+- Chờ event plugin hoàn tất khi xử lý tin nhắn, thu hồi, reaction và sự kiện nhóm.
+- Sửa kiểm tra quyền trưởng/phó nhóm trong Anti Link và Anti Spam.
+
 ## 📄 Giấy phép
 
 Phát hành theo giấy phép **MIT License**
