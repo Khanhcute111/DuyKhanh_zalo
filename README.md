@@ -257,6 +257,13 @@ Các trò chơi chạy nội bộ, không cần API key hoặc cài thêm packag
 
 ---
 
+## 🗳️ Sticker và bình chọn nhóm
+
+- `/sticker <từ khóa>`: tìm sticker trong thư viện Zalo và gửi sticker đầu tiên tìm được. Ví dụ: `/sticker mèo`.
+- `/poll tao Câu hỏi | Lựa chọn A | Lựa chọn B`: tạo bình chọn gốc của Zalo trong nhóm; bí danh là `/vote`. Thành viên bấm chọn trực tiếp trên bình chọn. Cuộc bình chọn tự hết hạn sau 24 giờ.
+
+Lưu ý: lệnh sticker tìm và gửi sticker có sẵn của Zalo, chưa phải chức năng biến ảnh bất kỳ thành sticker tùy chỉnh.
+
 ## 📄 Giấy phép
 
 Phát hành theo giấy phép **MIT License**
