@@ -195,6 +195,7 @@ await Users.setData("user_id", datauser);
 git clone -b duy-khanh-fun-upgrades https://github.com/Khanhcute111/DuyKhanh_zalo.git
 cd DuyKhanh_zalo
 npm install
+npm run check # kiểm tra cú pháp JavaScript
 ```
 
 ---
