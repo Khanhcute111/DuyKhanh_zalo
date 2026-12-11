@@ -1,9 +1,11 @@
-const { ThreadType } = require("zca-js");\n\nconst EMOJIS = ["❤️", "😂", "👍", "🥰", "🔥", "😮"];
+const { ThreadType } = require("zca-js");
+
+const EMOJIS = ["❤️", "😂", "👍", "🥰", "🔥", "😮"];
 
 module.exports.config = {
   name: "groupFun",
   event_type: ["message"],
-  version: "1.0.0",
+  version: "1.0.1",
   author: "DUY KHÁNH STUDIO",
   description: "Tương tác tự động có thể bật/tắt theo từng nhóm"
 };
@@ -26,8 +28,7 @@ module.exports.run = async function ({ api, event, Threads }) {
     if (settings.dk_auto_reply && text) {
       const ownId = String(api.getOwnId());
       const mentions = Object.values(data.mentions || {});
-      const called = mentions.some(item => String(item.uid || item.id || "") === ownId) ||
-        new RegExp("(^|\\s)@" + ownId.replace(/[.*+?^${}()|[\\]\\\\]/g, "\\\\$&") + "(\\s|$)").test(text);
+      const called = mentions.some(item => String(item.uid || item.id || "") === ownId);
 
       if (called) {
         const replies = [
@@ -40,7 +41,7 @@ module.exports.run = async function ({ api, event, Threads }) {
       }
     }
 
-    if (!settings.dk_auto_react || !data.msgId || !api.addReaction) return;
+    if (!settings.dk_auto_react || !data.msgId || typeof api.addReaction !== "function") return;
     const now = Date.now();
     const last = lastReactByThread.get(threadId) || 0;
     if (now - last < 20000 || Math.random() > 0.18) return;
