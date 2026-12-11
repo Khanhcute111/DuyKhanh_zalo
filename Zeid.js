@@ -79,6 +79,13 @@ const api = await login();
 
 global.api = api;
 
+// Tài khoản Zalo đang đăng nhập là chủ bot và luôn có quyền Admin Bot.
+const ownerId = String(api.getOwnId() || "");
+if (ownerId && !global.users.admin.some(id => String(id) === ownerId)) {
+    global.users.admin.push(ownerId);
+    logger.log("Đã tự cấp quyền Admin Bot cho tài khoản Zalo đang đăng nhập.", "info");
+}
+
 logger.log("Đã đăng nhập thành công", "info");
 
 await loaderCommand();
