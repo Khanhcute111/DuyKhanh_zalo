@@ -1,10 +1,31 @@
 const chalk = require("chalk");
 const { DateTime } = require("luxon");
 
+const rainbowColors = [
+  "#FF3B30", "#FF9500", "#FFCC00", "#34C759",
+  "#00C7BE", "#0A84FF", "#BF5AF2"
+];
+
+function rainbow(value) {
+  return [...String(value)].map((char, index) =>
+    chalk.hex(rainbowColors[index % rainbowColors.length]).bold(char)
+  ).join("");
+}
+
+function rainbowAscii(value) {
+  let index = 0;
+  return [...value].map(char => {
+    if (char === "\n" || char === " ") return char;
+    const colored = chalk.hex(rainbowColors[index % rainbowColors.length]).bold(char);
+    index++;
+    return colored;
+  }).join("");
+}
+
 async function printBanner() {
   const projectVersion = require("../package.json").version;
   console.clear();
-  console.log(chalk.hex("#8B5CF6")(`
+  console.log(rainbowAscii(`
 ██████╗ ██╗   ██╗██╗   ██╗
 ██╔══██╗██║   ██║╚██╗ ██╔╝
 ██║  ██║██║   ██║ ╚████╔╝
@@ -12,11 +33,11 @@ async function printBanner() {
 ██████╔╝╚██████╔╝   ██║
 ╚═════╝  ╚═════╝    ╚═╝
 `));
-  console.log(chalk.hex("#22D3EE").bold("          DUY KHÁNH STUDIO"));
+  console.log("          " + rainbow("DUY KHÁNH STUDIO"));
   console.log(chalk.gray("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━"));
   console.log(chalk.white("  ✦ ZALO AUTOMATION • NODE.JS • ZCA-JS"));
   console.log("  " + chalk.cyan("Phiên bản : ") + chalk.white(projectVersion));
-  console.log("  " + chalk.cyan("Tác giả   : ") + chalk.white("DUY KHÁNH"));
+  console.log("  " + chalk.cyan("Tác giả   : ") + rainbow("DUY KHÁNH"));
   console.log("  " + chalk.cyan("GitHub    : ") + chalk.underline("https://github.com/Khanhcute111/DuyKhanh_zalo"));
   console.log("  " + chalk.cyan("Nhánh     : ") + chalk.white("duy-khanh-fun-upgrades"));
   console.log(chalk.gray("━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n"));
