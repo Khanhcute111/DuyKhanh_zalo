@@ -12,7 +12,7 @@ async function handleCommand(messageText, event = null, api = null, threadInfo =
 
   const threadId = event?.threadId;
   const type = event?.type;
-  const UIDUsage = event?.data?.uidFrom;
+  const UIDUsage = String(event?.data?.uidFrom ?? "");
 
   if (type == ThreadType.User && config.allow_private_command === false) {
     return;
@@ -42,8 +42,8 @@ async function handleCommand(messageText, event = null, api = null, threadInfo =
   }
 
   const role = command.config.role || 0;
-  const isBotAdmin = global.users?.admin?.includes(UIDUsage);
-  const isSupport = global.users?.support?.includes(UIDUsage);
+  const isBotAdmin = (global.users?.admin || []).some(id => String(id) === UIDUsage);
+  const isSupport = (global.users?.support || []).some(id => String(id) === UIDUsage);
   
   let isGroupAdmin = false;
 
@@ -53,8 +53,8 @@ async function handleCommand(messageText, event = null, api = null, threadInfo =
         const info = await api.getGroupInfo(threadId);
         const groupInfo = info.gridInfoMap[threadId];
 
-        const isCreator = groupInfo.creatorId == UIDUsage;
-        const isDeputy = Array.isArray(groupInfo.adminIds) && groupInfo.adminIds.includes(UIDUsage);
+        const isCreator = String(groupInfo.creatorId) === UIDUsage;
+        const isDeputy = Array.isArray(groupInfo.adminIds) && groupInfo.adminIds.some(id => String(id) === UIDUsage);
 
         isGroupAdmin = isCreator || isDeputy;
       } catch (err) {
