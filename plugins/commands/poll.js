@@ -3,7 +3,7 @@ const { ThreadType } = require("zca-js");
 module.exports.config = {
   name: "poll",
   aliases: ["vote", "binhchon"],
-  version: "1.0.0",
+  version: "1.0.1",
   role: 0,
   author: "DUY KHÁNH STUDIO",
   description: "Tạo bình chọn gốc của Zalo ngay trong nhóm",
@@ -22,18 +22,11 @@ module.exports.run = async function ({ api, event, args }) {
   const action = String(args[0] || "help").toLowerCase();
 
   if (["help", "menu"].includes(action)) {
-    return api.sendMessage(
-      "📊 BÌNH CHỌN ZALO
-" +
-      "• poll tao Câu hỏi | Phương án A | Phương án B
-" +
-      "• vote tao Đi chơi đâu? | Đà Lạt | Đà Nẵng | Vũng Tàu
+    return api.sendMessage(`📊 BÌNH CHỌN ZALO
+• poll tao Câu hỏi | Phương án A | Phương án B
+• vote tao Đi chơi đâu? | Đà Lạt | Đà Nẵng | Vũng Tàu
 
-" +
-      "Bot tạo cuộc bình chọn gốc của Zalo. Thành viên bấm chọn trực tiếp trên tin nhắn bình chọn.",
-      threadId,
-      type
-    );
+Bot tạo cuộc bình chọn gốc của Zalo. Thành viên bấm chọn trực tiếp trên tin nhắn bình chọn.`, threadId, type);
   }
 
   if (!["tao", "create", "new"].includes(action)) {
@@ -49,12 +42,8 @@ module.exports.run = async function ({ api, event, args }) {
   const question = parts.shift();
 
   if (!question || parts.length < 2) {
-    return api.sendMessage(
-      "Thiếu dữ liệu. Ví dụ:
-poll tao Tối nay ăn gì? | Lẩu | Nướng | Cơm",
-      threadId,
-      type
-    );
+    return api.sendMessage(`Thiếu dữ liệu. Ví dụ:
+poll tao Tối nay ăn gì? | Lẩu | Nướng | Cơm`, threadId, type);
   }
 
   if (question.length > 200 || parts.length > 10 || parts.some(option => option.length > 100)) {
