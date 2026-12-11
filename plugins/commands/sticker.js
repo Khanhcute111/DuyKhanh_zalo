@@ -31,7 +31,8 @@ module.exports.run = async function ({ api, event, args }) {
       return api.sendMessage("Không tìm thấy sticker cho từ khóa: " + keyword, threadId, type);
     }
 
-    const stickerInfo = await api.getStickersDetail(stickerIds[0]);
+    const stickerDetails = await api.getStickersDetail(stickerIds[0]);
+    const stickerInfo = Array.isArray(stickerDetails) ? stickerDetails[0] : stickerDetails;
     if (!stickerInfo) {
       return api.sendMessage("Zalo không trả về thông tin sticker. Thử từ khóa khác nhé.", threadId, type);
     }
