@@ -33,7 +33,7 @@ module.exports.handleEvent = async function ({ api, event }) {
         /vk\.com/, /vk\.ru/, /soundcloud\.com/, /mixcloud\.com/, /spotify\.com/, /zingmp3\.vn/, /bandcamp\.com/
     ];
 
-    const matches = patterns.find(pattern => pattern.test(url));
+    if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return;\n\n    const matches = patterns.find(pattern => pattern.test(url));
     if (!matches) return;
 
     const { threadId, type } = event;
@@ -48,7 +48,7 @@ module.exports.handleEvent = async function ({ api, event }) {
 
     let apiData;
     try {
-        const down = await axios.get(`https://api.zeidteam.xyz/media-downloader/atd2?url=${encodeURIComponent(url)}`);
+        const down = await axios.get(`https://api.zeidteam.xyz/media-downloader/atd2?url=${encodeURIComponent(url)}`, { timeout: 30000 });
         apiData = down.data;
     } catch {
         try {
