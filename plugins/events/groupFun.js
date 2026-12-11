@@ -1,4 +1,4 @@
-const EMOJIS = ["❤️", "😂", "👍", "🥰", "🔥", "😮"];
+const { ThreadType } = require("zca-js");\n\nconst EMOJIS = ["❤️", "😂", "👍", "🥰", "🔥", "😮"];
 
 module.exports.config = {
   name: "groupFun",
@@ -12,7 +12,7 @@ const lastReactByThread = new Map();
 
 module.exports.run = async function ({ api, event, Threads }) {
   const { threadId, type, data } = event;
-  if (!threadId || type !== 1 || event.isSelf || !data || !data.uidFrom) return;
+  if (!threadId || type !== ThreadType.Group || event.isSelf || !data || !data.uidFrom) return;
 
   try {
     const stored = await Threads.getData(threadId);
