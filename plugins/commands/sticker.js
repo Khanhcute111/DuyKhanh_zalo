@@ -1,7 +1,7 @@
 module.exports.config = {
   name: "sticker",
   aliases: ["stk", "nhan"],
-  version: "1.0.0",
+  version: "1.0.1",
   role: 0,
   author: "DUY KHÁNH STUDIO",
   description: "Tìm và gửi sticker có sẵn trong thư viện Zalo theo từ khóa",
@@ -16,7 +16,8 @@ module.exports.run = async function ({ api, event, args }) {
   const keyword = args.join(" ").trim();
 
   if (!keyword) {
-    return api.sendMessage("Dùng: sticker <từ khóa>\nVí dụ: sticker mèo", threadId, type);
+    return api.sendMessage(`Dùng: sticker <từ khóa>
+Ví dụ: sticker mèo`, threadId, type);
   }
 
   if (typeof api.getStickers !== "function" ||
@@ -37,7 +38,14 @@ module.exports.run = async function ({ api, event, args }) {
       return api.sendMessage("Zalo không trả về thông tin sticker. Thử từ khóa khác nhé.", threadId, type);
     }
 
-    if (typeof api.sendMessageSticker === "function") {\n      return await api.sendMessageSticker(stickerInfo, threadId, type);\n    }\n    return await api.sendSticker({ id: stickerInfo.id, cateId: stickerInfo.cateId, type: stickerInfo.type }, threadId, type);
+    if (typeof api.sendMessageSticker === "function") {
+      return await api.sendMessageSticker(stickerInfo, threadId, type);
+    }
+    return await api.sendSticker({
+      id: stickerInfo.id,
+      cateId: stickerInfo.cateId,
+      type: stickerInfo.type
+    }, threadId, type);
   } catch (error) {
     console.error("[sticker]", error);
     return api.sendMessage("Gửi sticker thất bại: " + String(error.message || error).slice(0, 180), threadId, type);
