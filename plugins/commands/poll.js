@@ -51,7 +51,7 @@ module.exports.run = async function ({ api, event, args }) {
   }
 
   try {
-    await api.createPoll({
+    return await api.createPoll({
       question,
       options: parts,
       expiredTime: 24 * 60 * 60 * 1000,
@@ -60,8 +60,6 @@ module.exports.run = async function ({ api, event, args }) {
       hideVotePreview: false,
       isAnonymous: false
     }, threadId);
-
-    return api.sendMessage("✅ Đã tạo bình chọn Zalo. Cuộc bình chọn tự hết hạn sau 24 giờ.", threadId, type);
   } catch (error) {
     console.error("[poll]", error);
     return api.sendMessage("Không tạo được bình chọn. Lệnh này chỉ dùng trong nhóm Zalo và cần phiên bản ZCA-JS có createPoll. Chi tiết: " + String(error.message || error).slice(0, 150), threadId, type);
