@@ -46,11 +46,9 @@ async function isAdmin(api, userId, threadId) {
   const info = await api.getGroupInfo(threadId);
   const groupInfo = info.gridInfoMap[threadId];
 
-  const isCreator = groupInfo.creatorId === userId;
-  const isDeputy = Array.isArray(groupInfo.adminIds) && groupInfo.adminIds.includes(userId);
-  isGroupAdmin = isCreator || isDeputy;
-
-  return isGroupAdmin;
+  const isCreator = String(groupInfo.creatorId) === String(userId);
+  const isDeputy = Array.isArray(groupInfo.adminIds) && groupInfo.adminIds.some(id => String(id) === String(userId));
+  return isCreator || isDeputy;
 }
 
 
