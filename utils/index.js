@@ -112,6 +112,11 @@ function reloadConfig() {
             admin: Array.isArray(config.admin_bot) ? config.admin_bot.map(String) : [],
             support: Array.isArray(config.support_bot) ? config.support_bot.map(String) : []
         };
+
+        const ownerId = String(global.api?.getOwnId?.() || "");
+        if (ownerId && !global.users.admin.includes(ownerId)) {
+            global.users.admin.push(ownerId);
+        }
     } catch (error) {
         logger.log(`Lỗi khi đọc config.yml: ${error.message || error}`, "error");
         process.exit(1);
