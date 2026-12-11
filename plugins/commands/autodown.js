@@ -277,46 +277,46 @@ module.exports.run = async function ({ api, event, args }) {
         }, threadId, type);
 };
 async function downloadMedia(url, mediaType) {
+    if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) {
+        throw new Error('URL media không hợp lệ');
+    }
+    const tempDir = path.join(__dirname, 'temp');
+    fs.mkdirSync(tempDir, { recursive: true });
+
+    const extensions = { video: 'mp4', image: 'jpg', audio: 'mp3' };
+    const extension = extensions[mediaType];
+    if (!extension) throw new Error('mediaType không hợp lệ');
+
+    const filePath = path.join(tempDir, `${mediaType}_${Date.now()}_${Math.random().toString(36).slice(2)}.${extension}`);
     try {
-        const tempDir = path.join(__dirname, 'temp');
-        if (!fs.existsSync(tempDir)) {
-            fs.mkdirSync(tempDir, { recursive: true });
-        }
-
-        let filename;
-        if (mediaType === 'video') {
-            filename = `video_${Date.now()}.mp4`;
-        } else if (mediaType === 'image') {
-            filename = `image_${Date.now()}.jpg`;
-        } else if (mediaType === 'audio') {
-            filename = `audio_${Date.now()}.mp3`;
-        } else {
-            throw new Error('mediaType không hợp lệ');
-        }
-
-        const filePath = path.join(tempDir, filename);
-
         const response = await axios.get(url, {
             responseType: 'stream',
             timeout: 30000,
-            headers: {
-                'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
-            }
+            maxContentLength: 100 * 1024 * 1024,
+            headers: { 'User-Agent': 'Mozilla/5.0', Accept: '*/*' },
+            validateStatus: status => status >= 200 && status < 300
         });
+        const contentType = String(response.headers['content-type'] || '').toLowerCase();
+        if (contentType.includes('text/html') || contentType.includes('application/json')) {
+            response.data.destroy();
+            throw new Error('Nguồn không trả về tệp media');
+        }
 
-        const writer = fs.createWriteStream(filePath);
-        response.data.pipe(writer);
-
-        return new Promise((resolve, reject) => {
-            writer.on('finish', async () => {
-                    resolve(filePath);
-            });
-
+        await new Promise((resolve, reject) => {
+            const writer = fs.createWriteStream(filePath);
+            response.data.pipe(writer);
+            writer.on('finish', resolve);
             writer.on('error', reject);
+            response.data.on('error', reject);
         });
 
-    } catch (err) {
-        console.error('Lỗi downloadMedia:', err);
-        return null;
+        if (!fs.existsSync(filePath) || fs.statSync(filePath).size < 1024) {
+            throw new Error('Tệp tải về rỗng hoặc quá nhỏ');
+        }
+        return filePath;
+    } catch (error) {
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+        console.error('[autodown] Download failed:', error.message);
+        throw error;
     }
 }
