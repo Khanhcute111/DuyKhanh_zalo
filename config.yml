@@ -10,12 +10,8 @@ prefix: "/"
 name_bot: "Zeid Bot"
 # sử dụng lệnh /id để lấy id
 # chú ý: mỗi acc chạy bot get info sẽ ra 1 id khác nhau nên nếu đổi acc chạy bot phải đổi id (do zalỏ lưu data ở local)
-admin_bot:
-  - "1"
-  - "2"
-support_bot:
-  - "1"
-  - "2"
+admin_bot: [] # tài khoản Zalo đăng nhập được tự cấp Admin Bot
+support_bot: []
 allow_private_command: true # có cho bot nhận lệnh từ tin nhắn riêng hay không
 default_money: 0 # tiền mặc định của user khi khởi tạo database
 
