@@ -49,7 +49,7 @@ module.exports.run = async ({ args, event, api, Threads }) => {
     if (targetIds.length === 0) return api.sendMessage(`Vui lòng nhập ID hoặc tag người dùng cần gỡ khỏi ${label}.`, threadId, type);
 
     const currentList = global.users[listName];
-    const existing = targetIds.filter(id => currentList.includes(id));
+    const ownerId = String(api.getOwnId() || "");\n    const existing = targetIds.filter(id => currentList.includes(id) && !(listName === "admin" && id === ownerId));\n    if (listName === "admin" && targetIds.includes(ownerId)) {\n      return api.sendMessage("Không thể gỡ quyền Admin Bot của tài khoản Zalo đang chạy bot.", threadId, type);\n    }
     if (existing.length === 0) return api.sendMessage("Không có người dùng nào trong danh sách hiện tại.", threadId, type);
 
     const updated = currentList.filter(id => !existing.includes(id));
