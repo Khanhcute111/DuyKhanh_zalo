@@ -68,7 +68,7 @@ module.exports.handleEvent = async function ({ event, api, Threads, eventType })
     // === Anti Link ===
     if (threadData.anti_link) {
       if ((data.msgType == "chat.recommended" && data.content.action == "recommened.link") || (data.msgType == "webchat" && String(data.content).match(/https?:\/\/[^\s]+/))) {
-        if (isAdmin(api, userId, threadId)) return;
+        if (await isAdmin(api, userId, threadId)) return;
         await api.deleteMessage({
           threadId,
           type,
