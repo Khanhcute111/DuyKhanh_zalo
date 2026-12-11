@@ -1,11 +1,11 @@
-# 🤖 Zeid Bot
+# 🤖 DUY KHÁNH STUDIO BOT
 
-**Zeid Bot** là một chatbot Zalo được phát triển bằng Node.js, dựa trên thư viện [ZCA-JS](https://github.com/RFS-ADRENO/zca-js)
+**DUY KHÁNH STUDIO BOT** là một chatbot Zalo được phát triển bằng Node.js, dựa trên thư viện [ZCA-JS](https://github.com/RFS-ADRENO/zca-js)
 
 > Nhóm Zalo giao lưu, hỗ trợ: [https://zalo.me/g/xwxdtp685](https://zalo.me/g/xwxdtp685)
 
 > [!IMPORTANT]
-> 🚧 **Zeid Bot** hiện đang trong quá trình phát triển.
+> 🚧 **DUY KHÁNH STUDIO BOT** hiện đang trong quá trình phát triển.
 > 
 > Nếu bạn gặp bất kỳ sự cố, lỗi hoặc vấn đề nào trong quá trình sử dụng,  
 > hãy **đóng góp** bằng cách báo lỗi hoặc gửi pull request.
