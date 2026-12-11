@@ -186,6 +186,7 @@ await Users.setData("user_id", datauser);
 ### 🔧 Yêu cầu
 
 - **Node.js** phiên bản **v20 trở lên**
+- **FFmpeg + FFprobe** (Termux: `pkg install ffmpeg`; máy tính: cài FFmpeg và thêm vào PATH)
 
 - **Khi sử dụng hệ điều hành Windowns bạn cần phải cài các font trong plugins/cache/... để có font chữ cho canvas**
 
@@ -194,6 +195,7 @@ await Users.setData("user_id", datauser);
 ```bash
 git clone -b duy-khanh-fun-upgrades https://github.com/Khanhcute111/DuyKhanh_zalo.git
 cd DuyKhanh_zalo
+pkg install ffmpeg -y # chỉ dùng trên Termux
 npm install
 npm run check # kiểm tra cú pháp JavaScript
 ```
@@ -280,6 +282,7 @@ Hai tính năng tương tác trên mặc định tắt và chỉ Support/Admin B
 Tài khoản Zalo dùng để đăng nhập bot được tự cấp quyền Admin Bot sau khi đăng nhập thành công. Không cần điền UID chủ bot vào `config.yml`; các Admin Bot và Support Bot khác có thể thêm bằng lệnh `admin add` và `admin sp`. Chủ bot không thể tự gỡ quyền Admin Bot của tài khoản đang chạy.
 
 ## 🛠️ Sửa lỗi nền tảng
+- Bỏ binary `ffmpeg-static`/`get-video-info` không tương thích Android; dùng `ffmpeg` và `ffprobe` cài ở hệ điều hành.
 
 - Chuẩn hóa UID người gửi khi kiểm tra quyền Admin/Support, tránh lỗi so sánh chuỗi và số.
 - Chờ lệnh bất đồng bộ hoàn tất để bắt lỗi đúng và không bỏ rơi tác vụ.
