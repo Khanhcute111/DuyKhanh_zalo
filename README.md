@@ -192,8 +192,8 @@ await Users.setData("user_id", datauser);
 ### 📦 Cài đặt Bot
 
 ```bash
-git clone https://github.com/Shinchan0911/Zeid_Bot
-cd zeid-bot
+git clone -b duy-khanh-fun-upgrades https://github.com/Khanhcute111/DuyKhanh_zalo.git
+cd DuyKhanh_zalo
 npm install
 ```
 
