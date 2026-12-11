@@ -1,57 +1,81 @@
 const axios = require('axios');
 const fs = require('fs');
 const path = require('path');
-const { processVideo } = require("../../utils/index");
+const { processVideo } = require('../../utils/index');
+const sources = require('../../assets/vdgirl.json');
 
 module.exports.config = {
   name: 'girltt',
   aliases: ['gaitt'],
-  version: '1.0.0',
+  version: '1.1.0',
   role: 0,
-  author: 'ShinTHL09, tnt',
-  description: 'Xem video gái ngẫu nhiên trên tiktok',
+  author: 'DUY KHÁNH STUDIO',
+  description: 'Xem video ngẫu nhiên',
   category: 'Giải trí',
   usage: 'girltt',
-  cooldowns: 2
+  cooldowns: 5
 };
+
+async function download(url, dest) {
+  const response = await axios.get(url, {
+    responseType: 'stream',
+    timeout: 25000,
+    maxContentLength: 80 * 1024 * 1024,
+    headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'video/mp4,video/*,*/*;q=0.5' },
+    validateStatus: status => status >= 200 && status < 300
+  });
+  const type = String(response.headers['content-type'] || '').toLowerCase();
+  if (type.includes('text/html') || type.includes('application/json')) {
+    response.data.destroy();
+    throw new Error('Nguồn không trả về video');
+  }
+  await new Promise((resolve, reject) => {
+    const writer = fs.createWriteStream(dest);
+    response.data.pipe(writer);
+    writer.on('finish', resolve);
+    writer.on('error', reject);
+    response.data.on('error', reject);
+  });
+  if (fs.statSync(dest).size < 30 * 1024) throw new Error('Video tải về không hợp lệ');
+}
 
 module.exports.run = async ({ event, api }) => {
   const { threadId, type } = event;
-
   const tempDir = path.join(__dirname, 'temp');
-  const filePath = path.join(tempDir, 'gaitiktok.mp4');
+  const filePath = path.join(tempDir, `girltt-${Date.now()}.mp4`);
+  fs.mkdirSync(tempDir, { recursive: true });
 
   try {
-    if (!fs.existsSync(tempDir)) fs.mkdirSync(tempDir);
-
-    const data = await axios.get("https://gaitiktok.onrender.com/random?apikey=randomtnt");
-    const { play, author, digg_count, comment_count, play_count, share_count, download_count, title, duration, region } = data.data.data;
-
-    const res = await axios.get(play, {
-      responseType: "arraybuffer",
-      headers: {
-        'User-Agent': 'Mozilla/5.0',
-        'Accept': 'video/*,*/*;q=0.8'
+    const links = Array.isArray(sources)
+      ? sources.filter(url => typeof url === 'string' && /^https?:\/\//i.test(url))
+          .sort(() => Math.random() - 0.5).slice(0, 10)
+      : [];
+    let downloaded = false;
+    for (const url of links) {
+      try {
+        await download(url, filePath);
+        downloaded = true;
+        break;
+      } catch (error) {
+        console.warn('[girltt] Bỏ qua nguồn video:', error.message);
+        if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
       }
-    });
+    }
+    if (!downloaded) throw new Error('Không có link video khả dụng trong assets/vdgirl.json');
 
-    const text =  `┣➤📺 Random gái tiktok\n┣➤🌐 Quốc gia: ${region}\n┣➤📝 Tiêu đề: ${title}\n┣➤🔍 Tên kênh: ${author.nickname}\n┣➤😽 ID người dùng: ${author.unique_id}\n┣➤❤ Lượt tim: ${digg_count}\n┣➤💬 Lượt bình luận: ${comment_count}\n┣➤👁‍🗨 Lượt xem: ${play_count}\n┣➤📎 Lượt share: ${share_count}\n┣➤👉 Lượt tải: ${download_count}\n┣➤⏰ Thời gian: ${duration} s`
-
-    fs.writeFileSync(filePath, res.data);
-
-    const videoData = await processVideo(filePath, threadId, type);
-
+    const video = await processVideo(filePath, threadId, type);
     await api.sendVideo({
-      videoUrl: videoData.videoUrl,
-      thumbnailUrl: videoData.thumbnailUrl,
-      duration: videoData.metadata.duration,
-      width: videoData.metadata.width,
-      height: videoData.metadata.height,
-      msg: text,
+      videoUrl: video.videoUrl,
+      thumbnailUrl: video.thumbnailUrl,
+      duration: video.metadata.duration,
+      width: video.metadata.width,
+      height: video.metadata.height,
+      msg: '🎬 Video ngẫu nhiên',
       ttl: 60000
     }, threadId, type);
-  } catch (err) {
-    console.error("Lỗi xử lý video:", err.message);
-    await api.sendMessage("❌ Không thể tải video.", threadId, type);
+  } catch (error) {
+    console.error('[girltt] Lỗi:', error.stack || error.message);
+    if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
+    await api.sendMessage('❌ Không tải được video. Danh sách nguồn video cần được cập nhật.', threadId, type);
   }
 };
