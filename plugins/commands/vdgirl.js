@@ -52,18 +52,6 @@ async function downloadVideo(url, filePath) {
   return filePath;
 }
 
-async function getFallbackVideo() {
-  // Dùng cùng nguồn TikTok dự phòng của lệnh girltt.
-  const response = await axios.get('https://gaitiktok.onrender.com/random?apikey=randomtnt', {
-    timeout: 20000,
-    headers: { 'User-Agent': 'Mozilla/5.0', Accept: 'application/json' }
-  });
-  const play = response?.data?.data?.play;
-  if (!play || !/^https?:\/\//i.test(play)) {
-    throw new Error('API video dự phòng không trả về đường dẫn hợp lệ');
-  }
-  return { url: play, title: response.data.data.title || 'Video ngẫu nhiên' };
-}
 
 module.exports.run = async ({ event, api }) => {
   const { threadId, type } = event;
@@ -78,7 +66,7 @@ module.exports.run = async ({ event, api }) => {
       : [];
 
     // Thử tối đa 3 link tĩnh khác nhau để tránh chọn trúng link chết.
-    const shuffled = candidates.sort(() => Math.random() - 0.5).slice(0, 3);
+    const shuffled = candidates.sort(() => Math.random() - 0.5).slice(0, 10);
     let selectedTitle = '🎥 Video ngẫu nhiên';
 
     for (const url of shuffled) {
@@ -93,9 +81,7 @@ module.exports.run = async ({ event, api }) => {
     }
 
     if (!fs.existsSync(filePath)) {
-      const fallback = await getFallbackVideo();
-      selectedTitle = `🎥 ${fallback.title}`;
-      await downloadVideo(fallback.url, filePath);
+      throw new Error('10 nguồn video ngẫu nhiên đều không tải được. Cần cập nhật danh sách assets/vdgirl.json.');
     }
 
     const videoData = await processVideo(filePath, threadId, type);
@@ -112,7 +98,7 @@ module.exports.run = async ({ event, api }) => {
     console.error('[vdgirl] Không gửi được video:', error.stack || error.message);
     if (fs.existsSync(filePath)) fs.unlinkSync(filePath);
     await api.sendMessage(
-      '❌ Nguồn video hiện không phản hồi hoặc video không hợp lệ. Thử lại sau ít phút nhé.',
+      '❌ Các link video trong danh sách hiện không tải được. Danh sách nguồn cần được cập nhật.',
       threadId,
       type
     );
