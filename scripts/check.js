@@ -30,5 +30,5 @@ for (const file of files) {
   }
 }
 
-console.log("\\nĐã kiểm tra " + files.length + " file JavaScript; lỗi: " + failed + ".");
+console.log("\nĐã kiểm tra " + files.length + " file JavaScript; lỗi: " + failed + ".");
 process.exitCode = failed ? 1 : 0;
