@@ -16,7 +16,6 @@ const semver = require("semver");
         const child = spawn("node", ["Zeid.js"], {
             cwd: __dirname,
             stdio: "inherit",
-            shell: true
         });
 
         child.on("close", (code) => {
