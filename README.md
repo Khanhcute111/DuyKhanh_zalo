@@ -275,7 +275,11 @@ Lưu ý: lệnh sticker tìm và gửi sticker có sẵn của Zalo, chưa phả
 
 Hai tính năng tương tác trên mặc định tắt và chỉ Support/Admin Bot mới được đổi cấu hình. Thông báo thành viên vào/rời nhóm và thông báo cập nhật nhóm vẫn do các event module hiện có xử lý.
 
-## 👑 Quyền quản trị\n\nTài khoản Zalo dùng để đăng nhập bot được tự cấp quyền Admin Bot sau khi đăng nhập thành công. Không cần điền UID chủ bot vào `config.yml`; các Admin Bot và Support Bot khác có thể thêm bằng lệnh `admin add` và `admin sp`. Chủ bot không thể tự gỡ quyền Admin Bot của tài khoản đang chạy.\n\n## 🛠️ Sửa lỗi nền tảng
+## 👑 Quyền quản trị
+
+Tài khoản Zalo dùng để đăng nhập bot được tự cấp quyền Admin Bot sau khi đăng nhập thành công. Không cần điền UID chủ bot vào `config.yml`; các Admin Bot và Support Bot khác có thể thêm bằng lệnh `admin add` và `admin sp`. Chủ bot không thể tự gỡ quyền Admin Bot của tài khoản đang chạy.
+
+## 🛠️ Sửa lỗi nền tảng
 
 - Chuẩn hóa UID người gửi khi kiểm tra quyền Admin/Support, tránh lỗi so sánh chuỗi và số.
 - Chờ lệnh bất đồng bộ hoàn tất để bắt lỗi đúng và không bỏ rơi tác vụ.
