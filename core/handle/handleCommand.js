@@ -112,7 +112,7 @@ async function handleCommand(messageText, event = null, api = null, threadInfo =
 
   try {
     const replyData = { content: event.data.content, msgType: event.data.msgType, propertyExt: event.data.propertyExt, uidFrom: event.data.uidFrom, msgId: event.data.msgId, cliMsgId: event.data.cliMsgId, ts: event.data.ts, ttl: event.data.ttl }
-    command.run({ args, event, api, Users, Threads, replyData });
+    await command.run({ args, event, api, Users, Threads, replyData });
   } catch (err) {
     logger.log("❌ Lỗi khi xử lý lệnh: " + err.message, "error");
     return api.sendMessage({
