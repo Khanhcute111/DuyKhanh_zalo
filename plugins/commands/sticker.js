@@ -21,7 +21,7 @@ module.exports.run = async function ({ api, event, args }) {
 
   if (typeof api.getStickers !== "function" ||
       typeof api.getStickersDetail !== "function" ||
-      typeof api.sendMessageSticker !== "function") {
+      typeof api.sendSticker !== "function") {
     return api.sendMessage("Phiên bản ZCA-JS hiện tại chưa có đủ API sticker cần thiết. Hãy cập nhật zca-js rồi khởi động lại bot.", threadId, type);
   }
 
@@ -36,7 +36,7 @@ module.exports.run = async function ({ api, event, args }) {
       return api.sendMessage("Zalo không trả về thông tin sticker. Thử từ khóa khác nhé.", threadId, type);
     }
 
-    return await api.sendMessageSticker(stickerInfo, threadId, type);
+    return await api.sendSticker({ id: stickerInfo.id, cateId: stickerInfo.cateId, type: stickerInfo.type }, threadId, type);
   } catch (error) {
     console.error("[sticker]", error);
     return api.sendMessage("Gửi sticker thất bại: " + String(error.message || error).slice(0, 180), threadId, type);
