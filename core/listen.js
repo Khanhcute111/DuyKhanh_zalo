@@ -20,13 +20,13 @@ function startListening(api) {
     const threadInfo = threadData?.data || {};
     const prefix = threadInfo.prefix ? threadInfo.prefix : global.config.prefix;
 
-    handleEvent("message", event, api);
+    await handleEvent("message", event, api);
 
     const { data } = event;
     const content = data?.content?.title ?? data?.content;
 
     if (typeof content === "string" && content.startsWith(prefix)) {
-      handleCommand(content, event, api, threadInfo, prefix);
+      await handleCommand(content, event, api, threadInfo, prefix);
     }
   });
 
