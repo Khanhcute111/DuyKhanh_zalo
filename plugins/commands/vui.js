@@ -40,7 +40,7 @@ module.exports.run = async function ({ api, event, args }) {
     return api.sendMessage("🪙 Đồng xu đã tung...\nKết quả: " + pick(["🔵 MẶT NGỬA", "🟡 MẶT SẤP"]), threadId, type);
   }
 
-  if (["xucxac", "dice", "xucxac"].includes(action)) {
+  if (["xucxac", "dice"].includes(action)) {
     const a = 1 + Math.floor(Math.random() * 6);
     const b = 1 + Math.floor(Math.random() * 6);
     return api.sendMessage("🎲 KẾT QUẢ XÚC XẮC\nViên 1: " + a + "\nViên 2: " + b + "\nTổng điểm: " + (a + b), threadId, type);
